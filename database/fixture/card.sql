@@ -1,0 +1,31 @@
+begin;
+alter table auth.users add column if not exists email_confirmed_at timestamptz;
+insert into auth.users(id,email,email_confirmed_at) select test_uuid(i),'test'||i||'@example.invalid',now() from (values(101),(102),(6),(7))t(i) on conflict(id) do update set email=excluded.email,email_confirmed_at=now();
+insert into guardian_links values(test_uuid(1102),test_uuid(6),true,'Mother');
+do $$
+declare f uuid;g uuid;d date:=current_date+15; card jsonb; job uuid; child uuid;otherjob uuid;
+begin
+update hc14.config set settings=settings||'{"email":true}' where id;
+set local role authenticated;perform test_as(1);
+f:=hc_v7_fee_create(test_uuid(1101),'A',6000,d);
+g:=hc_v7_fee_create(test_uuid(1102),'B',1000,d);
+perform hc_v7_fee_extend(f,d+3);
+perform hc_v7_fee_pay_once(f,4000,gen_random_uuid());
+perform test_assert(not has_function_privilege('authenticated','public.hc15_email_card(uuid,text)','execute'),'no client access');
+reset role;perform hc14_claim();
+select id into job from hc14.mail where fee=f and uid=test_uuid(6) and code='partial';
+select id into child from hc14.mail where fee=f and uid=test_uuid(101) and code='partial';
+select id into otherjob from hc14.mail where fee=g and uid=test_uuid(6) and code='new';
+set local role service_role;
+card:=hc15_email_card(job,'test6@example.invalid');
+perform test_assert(card @> jsonb_build_object('student','Synthetic student 101','total',6000,'paid',4000,'balance',2000,'due',d+3),'family totals');
+perform test_assert(hc15_email_card(child,'test101@example.invalid')=card,'student');
+perform test_assert(hc15_email_card(otherjob,'test6@example.invalid')->>'student'='Synthetic student 102','separate child');
+reset role;
+update guardian_links set verified=false where guardian_user_id=test_uuid(6) and student_id=test_uuid(1101);
+perform test_assert(hc15_email_card(job,'test6@example.invalid') is null,'revoked link');
+update hc14.mail set uid=test_uuid(102) where id=child;
+perform test_assert(hc15_email_card(child,'test102@example.invalid') is null,'wrong student');
+perform test_assert(hc15_email_card(otherjob,'test7@example.invalid') is null,'wrong address');
+end $$;
+rollback;

@@ -1,0 +1,18 @@
+/* Compact workspace launchers; original permission-controlled nodes stay in place. */
+#dashboard .hc-shortcuts[hidden],#dashboard .hc-shortcut-card[hidden]{display:none!important}
+#dashboard .hc-shortcuts{margin:20px 0 24px;padding:0;min-width:0}
+#dashboard .hc-shortcuts h2{font-size:18px;letter-spacing:-.02em;color:#173451;margin:0 0 12px}
+#dashboard .hc-shortcut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:stretch}
+#dashboard .hc-shortcut-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;min-width:0;min-height:122px;padding:15px;background:#fff;color:#173451;border:1px solid #dce6f4;border-radius:14px;box-shadow:0 3px 12px #183b6510;transition:border-color .15s,background .15s,box-shadow .15s;white-space:normal}
+#dashboard .hc-shortcut-card:hover{background:#f3f7ff;border-color:#a6c5f2;box-shadow:0 4px 14px #183b6518}
+#dashboard .hc-shortcut-card:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#dashboard .hc-shortcut-card .hc-workspace-icon{width:36px;height:36px;border-radius:10px;flex:none;background:#eaf2ff;color:#245fb6}
+#dashboard .hc-shortcut-card .hc-workspace-icon svg{width:20px;height:20px}
+#dashboard .hc-shortcut-card strong{font-size:14px;line-height:1.35;color:#173451;margin-top:2px}
+#dashboard .hc-shortcut-card small{font-size:11px;line-height:1.4;font-weight:400;color:#61758c}
+#dashboard .hc-shortcut-arrow{position:absolute;right:13px;top:15px;color:#55779e;font-size:16px}
+#dashboard .hc-shortcut-source{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+#dashboard .hc-workspace:has(> .hc-shortcut-source):not(:has(> .hc-workspace-content:not([hidden]))){padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;min-height:0!important;background:transparent!important}
+@media(max-width:600px){#dashboard .hc-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#dashboard .hc-shortcut-card{min-height:112px;padding:12px}#dashboard .hc-shortcut-card strong{font-size:13px}}
+@media(max-width:320px){#dashboard .hc-shortcut-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#dashboard .hc-shortcut-card{transition:none}}

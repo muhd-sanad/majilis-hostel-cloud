@@ -1,0 +1,30 @@
+begin;
+do $$
+declare a uuid; b uuid;f uuid; d date:=(now() at time zone 'Asia/Kolkata')::date;
+begin
+ set local role authenticated;perform test_as(1);
+ perform hc13_save(test_uuid(2101),'Engineering','North',null);
+ perform test_assert((hc13_profile(test_uuid(2101))->>'programme')='Engineering','metadata');
+ perform test_assert(exists(select from hc13_history(test_uuid(2101)) where event='identity_updated'),'activity history');
+ perform test_assert(jsonb_array_length(hc13_activity(d))>=290,'large register');
+ perform test_assert(exists(select from hc13_collections()),'collections');
+ f:=hc_v7_fee_create(test_uuid(1101),'RC13',600,d+1);
+ a:=hc_v7_assignment_create(test_uuid(115),array['open'],'block',array['North'],60);
+ perform test_as(115);
+ perform test_assert((hc_v7_capabilities()->>'scan')::boolean,'open camera');
+ begin perform hc_v7_qr_resolve('invalid');raise exception 'unexpected scan';exception when others then if sqlerrm<>'Scanning denied' then raise;end if;end;
+ perform test_assert(hc13_profile(test_uuid(2101)) is null,'hidden photo');
+ perform test_assert(not exists(select from hc13_collections()),'private collection');
+ begin perform hc13_query_fee(f);raise exception 'unrelated';exception when others then if sqlerrm<>'Fee unavailable' then raise;end if;end;
+ perform test_as(1);
+ b:=hc13_edit(a,array['progress','scan'],'block',array['North'],60);
+ perform test_as(115);
+ perform test_assert(jsonb_array_length(hc13_activity(d))=1,'block scope');
+ perform test_as(6);perform hc13_query_fee(f);
+ perform test_assert(not exists(select from hc13_meals() where student not like '%101'),'meal privacy');
+ reset role;
+ update hc_v7_attendance_assignments set starts_at=now()-interval '2 hours',expires_at=now()-interval '1 minute' where id=b;
+ perform hc13_expiry();perform hc13_expiry();
+ perform test_assert((select count(*)=1 from hc_notifications where user_id=test_uuid(115) and title='Attendance assignment expired'),'one expiry alert');
+end $$;
+rollback;

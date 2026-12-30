@@ -1,0 +1,35 @@
+.hc-ai-root{--ai-blue:#1856b1;--ai-dark:#123c78;--ai-line:#dbe5f3;position:fixed;z-index:940;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font:14px/1.45 system-ui,-apple-system,sans-serif;color:#192e47}
+.hc-ai-root[hidden],.hc-ai-root [hidden]{display:none!important}
+.hc-ai-root *{box-sizing:border-box}
+.hc-ai-root button{font:inherit;cursor:pointer;min-height:0;padding:0;border:0;box-shadow:none;text-transform:none;letter-spacing:normal}
+.hc-ai-root button:focus-visible,.hc-ai-root input:focus-visible,.hc-ai-root select:focus-visible{outline:3px solid #7cb6ff;outline-offset:2px}
+.hc-ai-root .hc-ai-launch{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--ai-blue);color:white;border-radius:30px;font-weight:750;box-shadow:0 8px 24px #173b7650;height:54px}
+.hc-ai-launch span:first-child{font-size:24px;line-height:1}
+.hc-ai-panel{position:absolute;right:0;bottom:66px;width:min(380px,calc(100vw - 36px));height:min(600px,calc(100dvh - 104px));background:#fff;border:1px solid var(--ai-line);border-radius:22px;box-shadow:0 16px 56px #173a7440;display:flex;flex-direction:column;overflow:hidden}
+.hc-ai-head{display:flex;align-items:center;gap:10px;background:linear-gradient(125deg,#123d79,#1d65ca);color:#fff;padding:14px;flex-shrink:0}
+.hc-ai-avatar{display:grid;place-items:center;font-size:25px;background:#ffffff22;border:1px solid #ffffff33;width:42px;height:42px;border-radius:15px}
+.hc-ai-heading{flex:1;min-width:0;display:grid;gap:2px}
+.hc-ai-heading strong{font-size:18px;line-height:1.2}
+.hc-ai-heading small{font-size:11px;color:#d7e8ff}
+.hc-ai-head button{color:#fff;background:#ffffff1a;width:34px;height:34px;border-radius:10px;font-size:23px;line-height:1}
+.hc-ai-toolbar{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#f5f8fd;border-bottom:1px solid var(--ai-line);font-size:11px;color:#426078;gap:8px;flex-shrink:0}
+.hc-ai-toolbar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#25a584;margin-right:3px}
+.hc-ai-toolbar select{width:auto;max-width:115px;min-width:0;margin:0;padding:5px 7px;border:1px solid var(--ai-line);border-radius:7px;background:white;color:#253a53;font:12px system-ui}
+.hc-ai-log{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:15px 13px;display:flex;flex-direction:column;gap:10px}
+.hc-ai-message{max-width:93%;padding:10px 12px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;flex-shrink:0}
+.hc-ai-message.assistant{align-self:flex-start;background:#eef4fc;color:#203a59;border-bottom-left-radius:4px}
+.hc-ai-message.user{align-self:flex-end;background:#1957b5;color:white;border-bottom-right-radius:4px}
+.hc-ai-source{display:block;color:#477098;font-size:10px;font-weight:700;margin-bottom:4px}
+.hc-ai-pending{color:#59718d;font-style:italic}
+.hc-ai-quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 13px;max-height:105px;overflow:auto;flex-shrink:0}
+.hc-ai-root .hc-ai-chip{border:1px solid #cbdcf3;background:#fff;color:#164985;border-radius:20px;font-size:11px;font-weight:650;padding:7px 10px;text-align:left}
+.hc-ai-root button:disabled{opacity:.5;cursor:not-allowed}
+.hc-ai-note{padding:1px 13px 6px;color:#65778d;font-size:10px}
+.hc-ai-form{display:flex;align-items:center;gap:7px;padding:10px 12px 13px;border-top:1px solid var(--ai-line);margin:0;flex-shrink:0}
+.hc-ai-form input{width:100%;min-width:0;margin:0;padding:11px;border:1px solid #cbd8e9;border-radius:12px;font:16px system-ui;background:#fff;color:#1a2f47}
+.hc-ai-form button{flex:0 0 42px;height:42px;border-radius:12px;background:var(--ai-blue);color:white;font-size:20px}
+@media(max-width:600px){.hc-ai-root{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px))}.hc-ai-panel{width:min(380px,calc(100vw - 24px));height:min(570px,calc(100dvh - 156px));border-radius:18px}.hc-ai-root .hc-ai-launch{height:48px;padding:9px 14px}.hc-ai-quick{max-height:83px}}
+@media(max-height:480px){.hc-ai-panel{height:calc(100dvh - 24px);position:fixed;bottom:12px;right:12px}.hc-ai-quick{max-height:48px}}
+.hc-ai-modes{display:flex;gap:5px;padding:8px 13px 3px;flex-shrink:0}
+.hc-ai-root .hc-ai-modes button{flex:1;background:#f0f4fa;border:1px solid #dce7f4;border-radius:9px;padding:8px;color:#365675;font-size:12px;font-weight:650}
+.hc-ai-root .hc-ai-modes button[aria-pressed="true"]{background:#e2edff;border-color:#86aef0;color:#15499c}

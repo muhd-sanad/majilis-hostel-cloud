@@ -1,0 +1,15 @@
+node_modules/
+.env*
+*.pem
+*.key
+*.p12
+*service-account*.json
+*.log
+*.zip
+*.dump
+*.backup
+*.csv
+*.vcf
+.supabase/
+.local/
+.DS_Store

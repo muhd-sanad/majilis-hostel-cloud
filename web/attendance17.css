@@ -1,0 +1,357 @@
+body dialog.hc-v7-dialog:is(.shared17, .access17)[open] {
+  width: min(890px, 96vw) !important;
+  max-width: 96vw !important;
+  max-height: 92dvh !important;
+  box-sizing: border-box;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: 0 18px 20px !important;
+  background: #f2f6fc !important;
+  color: #17385b !important;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+body dialog:is(.shared17, .access17) .top16 {
+  position: sticky !important;
+  top: 0;
+  z-index: 6;
+  margin: 0 -18px !important;
+  width: calc(100% + 36px) !important;
+}
+body dialog:is(.shared17, .access17) :is(input, select, button) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  min-height: 44px;
+  border-radius: 12px;
+}
+body dialog:is(.shared17, .access17) :is(input:not([type="checkbox"]), select) {
+  width: 100% !important;
+  display: block;
+  margin: 5px 0 0 !important;
+  background: white;
+  color: #17385b;
+  padding: 9px !important;
+  border: 1px solid #cddbea;
+}
+body dialog:is(.shared17, .access17) [hidden] {
+  display: none !important;
+}
+body dialog:is(.shared17, .access17) label {
+  display: block !important;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #27486a;
+}
+body dialog:is(.shared17, .access17) :is(p, small) {
+  color: #506885;
+  font-size: 14px;
+}
+body dialog:is(.shared17, .access17) details {
+  padding: 14px;
+  margin: 14px 0;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #dce6f3;
+}
+body dialog:is(.shared17, .access17) summary {
+  font-size: 16px;
+  color: #154d95;
+  font-weight: 700;
+  cursor: pointer;
+}
+body dialog:is(.shared17, .access17) summary + * {
+  margin-top: 12px;
+}
+body dialog:is(.shared17, .access17) button:not(.only16) {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 4px 4px 4px 0;
+  background: #e6f0ff;
+  border: none;
+  color: #184c89;
+}
+body dialog.access17 .editor17 > button,
+body dialog.shared17 .list17 button {
+  background: #125cbd !important;
+  color: white !important;
+  border-radius: 12px;
+}
+body dialog.access17 .editor17 > button {
+  margin: 17px 0 0;
+  width: 100%;
+}
+body .access17 .editor17 h4 {
+  font-size: 15px;
+  margin: 18px 0 9px;
+}
+body .access17 .editor17 > small {
+  display: block;
+  margin: 10px 0;
+}
+body .access17 .editor17 p:empty {
+  display: none;
+}
+.tools17,
+.pair17,
+.rights17,
+.list17 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tools17 {
+  grid-template-columns: 1fr 2fr 1fr;
+}
+.rights17 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body dialog.access17 .rights17 label {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border: 1px solid #d6e2ef;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+body dialog.access17 .rights17 label:has(:checked) {
+  color: #08604e;
+  border-color: #a8dfcf;
+  background: #e6f8f2;
+}
+body dialog.access17 .rights17 input[type="checkbox"] {
+  margin: 0 !important;
+  appearance: none;
+  flex: none;
+  width: 36px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  border-radius: 18px !important;
+  background: #a2b4c8;
+  padding: 3px !important;
+  border: none;
+  cursor: pointer;
+}
+.rights17 input:before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+body dialog.access17 .rights17 input:checked {
+  background: #067864;
+}
+.rights17 input:checked:before {
+  transform: translateX(14px);
+}
+.pair17 > input,
+.pair17 > select {
+  grid-column: 1/-1;
+}
+body dialog:is(.access17, .shared17) .list17 .hc-v7-row {
+  display: block !important;
+  padding: 16px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #dce6f3;
+  overflow-wrap: anywhere;
+  margin: 0;
+  min-width: 0;
+}
+.list17 .hc-v7-row :is(strong, small, span) {
+  display: block;
+  margin: 3px 0 7px;
+}
+body .access17 .list17 .hc-v7-row[data-state="active"],
+body .shared17 .list17 .hc-v7-row[data-state="present"] {
+  border-left: 4px solid #10866e !important;
+}
+body .access17 .list17 .hc-v7-row[data-state="expired"] {
+  background: #f9fafc !important;
+}
+body .access17 .list17 button.remove15 {
+  background: #ffeff0 !important;
+  color: #a5263b !important;
+}
+body .shared17 .hc13-box label {
+  display: inline-block !important;
+  vertical-align: top;
+  width: calc(33% - 10px);
+  margin: 8px 8px 0 0;
+}
+body .shared17 .progress17 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  background: #153a6a;
+  color: white !important;
+  padding: 16px;
+  border-radius: 16px;
+}
+.progress17 strong,
+.progress17 span:first-of-type {
+  grid-column: span 2;
+  color: white;
+}
+.progress17 span:first-of-type {
+  text-align: right;
+}
+.progress17 progress,
+.progress17 small {
+  width: 100%;
+  accent-color: #49dbc0;
+  grid-column: 1/-1;
+  color: #d4ebff !important;
+}
+.progress17 b {
+  display: block;
+  font-size: 21px;
+  color: white;
+}
+body dialog.hc-scan .scan-actions button:not([hidden]) {
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+  background: #155dc1 !important;
+  color: #fff !important;
+  border-radius: 14px;
+  min-height: 50px;
+  font-weight: 700;
+}
+body dialog.hc-scan .scan-actions [hidden] {
+  display: none !important;
+}
+body dialog.hc-scan .scan-actions {
+  display: block;
+  padding: 0;
+  margin: 14px 0 0;
+}
+body
+  #hc-v7-attendance-workspace
+  .take15
+  button[data-icon16="chart"]:has(~ button[data-icon16="shield"]) {
+  grid-column: 1/-1;
+}
+body #hc-attendance-modal .s33-student-card {
+  border-radius: 16px;
+  border: 1px solid #d8e5f2;
+  box-shadow: 0 4px 14px #10366208;
+}
+body #hc-attendance-modal .s33-student-card:has([aria-checked="true"]) {
+  background: #ecfaf6;
+  border-color: #90d5bf;
+}
+@media (max-width: 680px) {
+  body dialog.hc-v7-dialog:is(.shared17, .access17)[open] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 12px max(24px, env(safe-area-inset-bottom)) !important;
+  }
+  body dialog:is(.shared17, .access17) .top16 {
+    margin: 0 -12px !important;
+    width: calc(100% + 24px) !important;
+  }
+  .tools17,
+  .rights17 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tools17 label:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .pair17,
+  .list17 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body dialog.access17 .rights17 label {
+    font-size: 13px;
+    padding: 8px;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+  body .shared17 .hc13-box label {
+    width: calc(50% - 8px);
+  }
+  body .shared17 .progress17 {
+    font-size: 12px;
+    padding: 12px;
+    gap: 5px;
+  }
+  body .shared17 .progress17 span {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  body
+    dialog:is(.shared17, .access17)
+    :is(input:not([type="checkbox"]), select) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .rights17 {
+    grid-template-columns: 1fr;
+  }
+}
+body #hc-attendance-modal .hc-attendance-modal-header {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 6px;
+  padding: 10px !important;
+  box-sizing: border-box;
+  max-width: 100%;
+  background: white !important;
+}
+body #hc-attendance-modal .hc-attendance-modal-header strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.15;
+}
+body #hc-attendance-modal #hc-attendance-modal-close {
+  order: 5;
+  margin: 0 !important;
+}
+body #hc-attendance-modal :is(#hc-qr-launch, #hc-power-launch) {
+  display: grid !important;
+  place-items: center !important;
+  background: #eaf3ff !important;
+  color: #174d8b !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+  height: 44px !important;
+  width: 44px !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+}
+body #hc-attendance-modal :is(#hc-qr-launch, #hc-power-launch):before {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+body #hc-attendance-modal #hc-qr-launch {
+  color: white !important;
+  background: #145abb !important;
+}

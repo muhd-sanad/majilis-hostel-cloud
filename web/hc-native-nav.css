@@ -1,0 +1,35 @@
+#hc-native-nav[hidden],#hc-native-nav button[hidden]{display:none!important}
+#hc-native-nav{position:fixed;z-index:930;bottom:0;left:0;right:0;display:flex;align-items:stretch;justify-content:space-around;background:#fff;border-top:1px solid #dbe5f3;box-shadow:0 -4px 20px #17335412;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
+#hc-native-nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;color:#64748b;border:0;border-radius:12px;box-shadow:none;padding:6px 0;font:600 10px/1.2 system-ui;min-height:54px;position:relative}
+#hc-native-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hc-native-nav button.selected{color:#1857b5;background:#edf4ff}#hc-native-nav button.selected:after{content:'';position:absolute;bottom:0;width:25px;height:3px;border-radius:3px;background:#1857b5}
+body.hc-native-nav-on #hc-side-menu,body.hc-native-nav-on #hc-desktop-sidebar,body.hc-native-nav-on .hc-ai-launch{display:none!important}
+body.hc-native-nav-on{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}body.hc-native-nav-on .hc-ai-root{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+#hc-native-more{border:0;border-radius:20px 20px 0 0;margin:auto 0 0;width:100%;max-width:none;max-height:75vh;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));color:#173354;background:white}#hc-native-more::backdrop{background:#10243d66}#hc-native-more header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#hc-native-more div{display:grid;gap:8px}#hc-native-more div button{text-align:left;background:#edf4ff;color:#173354;border:0;box-shadow:none}
+/* V6.4: shared responsive navigation; keep the existing 900px desktop boundary. */
+body.hc-native-nav-on #hc-native-nav button:not(.role){background:transparent;color:#64748b;padding:6px 0;min-height:54px;font-size:11px}
+body.hc-native-nav-on #hc-native-nav button.selected:not(.role){background:#edf4ff;color:#1857b5}
+body.hc-native-nav-on #hc-native-nav button:focus-visible{outline:2px solid #1857b5;outline-offset:-3px}
+body.hc-native-nav-on #hc-native-nav{padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+body.hc-native-nav-on .hc-ai-panel{bottom:0;height:min(600px,calc(100dvh - 100px - env(safe-area-inset-bottom,0px)))}
+@media(min-width:900px){body.hc-native-nav-on #dashboard.active{margin:0 auto!important;padding:24px!important;max-width:1120px!important}}
+@media(max-height:480px){body.hc-native-nav-on .hc-ai-panel{bottom:calc(78px + env(safe-area-inset-bottom,0px));height:calc(100dvh - 90px - env(safe-area-inset-bottom,0px))}}
+
+/* V6.4.1: reserve space for hosting-provider badge on browser layouts only. */
+html:not(.hc-app-shell) body.hc-native-nav-on #hc-native-nav{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:6px}
+html:not(.hc-app-shell) body.hc-native-nav-on{padding-bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+html:not(.hc-app-shell) body.hc-native-nav-on .hc-ai-root{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+html:not(.hc-app-shell) body.hc-native-nav-on .hc-ai-panel{position:absolute;bottom:0;right:0;height:min(600px,calc(100dvh - 166px - env(safe-area-inset-bottom,0px)))}
+html:not(.hc-app-shell) body:not(.hc-native-nav-on) .hc-ai-root{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html:not(.hc-app-shell) body:not(.hc-native-nav-on) .hc-ai-panel{position:absolute;bottom:66px;right:0;height:min(600px,calc(100dvh - 166px - env(safe-area-inset-bottom,0px)))}
+
+/* V6.4.2: browser mobile uses original top menu; keep hosting badge clearance. */
+@media(max-width:899px){body:not(.hc-native-nav-on):has(#dashboard.active){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}body:not(.hc-native-nav-on) #dashboard.active #hc-side-menu{min-height:44px}}
+
+/* V6.4.3: full-height mobile browser drawer, independent of page padding. */
+@media(max-width:899px){
+ html:not(.hc-app-shell) body:not(.hc-native-nav-on) #hc-desktop-sidebar.hc-menu-open{position:fixed;top:0!important;bottom:0!important;left:0;right:auto;height:100vh!important;height:100dvh!important;max-height:none!important;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+ html:not(.hc-app-shell) #hc-desktop-sidebar.hc-menu-open > *{flex-shrink:0}
+ html:not(.hc-app-shell) body:has(#hc-desktop-sidebar.hc-menu-open) .hc-ai-root{visibility:hidden!important;pointer-events:none!important}
+ html:not(.hc-app-shell) body:has(#hc-desktop-sidebar.hc-menu-open){overflow:hidden}
+}

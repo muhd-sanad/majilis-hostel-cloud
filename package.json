@@ -1,0 +1,11 @@
+{
+  "name": "majilis-hostel-cloud",
+  "version": "7.0.0-rc.23",
+  "private": true,
+  "scripts": {
+    "test": "node database/test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

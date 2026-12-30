@@ -1,0 +1,176 @@
+#wa15reg {
+  grid-column: 1/-1;
+  border: 1px solid #c9ddf0;
+  padding: 12px;
+  background: #f1f8ff;
+  border-radius: 15px;
+  min-width: 0;
+}
+#wa15reg input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: #00755f;
+}
+.simple15 .line15 {
+  display: grid;
+  grid-template-columns: 1.7fr repeat(5, 1fr);
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #dfebf5;
+  padding: 9px;
+  border-radius: 10px;
+  margin: 5px 0;
+}
+.simple15 .line15 label {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+}
+.simple15 .line15 label:has(:disabled) {
+  opacity: 0.45;
+}
+.simple15 h3 {
+  font-size: 16px;
+  color: #123f73;
+  margin: 20px 0 8px;
+}
+.simple15 input[type="tel"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #9abada;
+  margin-bottom: 14px;
+}
+.simple15 main > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: white;
+}
+.simple15 main > small {
+  display: block;
+  padding: 12px;
+}
+.hc-v7-dialog .hc13-box summary,
+.hc13-box summary {
+  cursor: pointer;
+  color: #154976;
+  font-weight: 700;
+}
+dialog.fees15,
+.hc-v7-meal-workspace {
+  background: #f4f8fe !important;
+  color: #142e4d !important;
+  padding: clamp(12px, 4vw, 48px) !important;
+}
+.fees15body,
+.meals15 {
+  max-width: 1060px;
+  margin: 12px auto;
+  min-width: 0;
+}
+.fees15body section[data-fee] {
+  background: white;
+  border: 1px solid #d6e4f5 !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  box-shadow: 0 4px 12px #18346608;
+}
+.fees15body [hidden],
+#wa15reg[hidden],
+.hc-fees [hidden] {
+  display: none !important;
+}
+.fees15body section h4 {
+  font-size: 17px;
+  margin: 0;
+  color: #0d4072;
+}
+.fees15body button,
+.meals15 button,
+.hc-fees button {
+  margin: 4px 3px;
+}
+.fees15body input,
+.fees15body select,
+.meals15 input,
+.meals15 select {
+  border: 1px solid #c7d8eb;
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0;
+  background: white;
+  color: #112d4d;
+}
+.meal15 {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #d0deee;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 5px;
+}
+.meal15:has(:checked) {
+  background: #def7ee;
+  color: #075349;
+  border-color: #7bc6ad;
+}
+.meal15 input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  accent-color: #057a63;
+}
+#hc-v7-attendance-workspace .take15 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#hc-v7-attendance-workspace .take15 button {
+  margin: 0;
+  min-height: 46px;
+  border-radius: 13px;
+}
+#hc-v7-attendance-workspace .take15 button:first-child {
+  background: #115dba;
+  color: white;
+}
+.hc-v7-row button.remove15 {
+  background: #fff1ef;
+  color: #a22922;
+}
+@media (max-width: 680px) {
+  .simple15 .line15 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 8px 3px;
+    gap: 3px;
+  }
+  .simple15 .line15 strong {
+    grid-column: 1/-1;
+    margin: 3px 5px 8px;
+  }
+  .simple15 .line15 label {
+    font-size: 11px;
+    min-height: 44px;
+  }
+  #hc-v7-attendance-workspace .take15 button {
+    flex: 1 1 40%;
+    padding: 9px;
+  }
+  .fees15body > input,
+  .fees15body > select,
+  .meals15 > select {
+    width: 100%;
+  }
+}
+
+.fees15body section:empty{display:none}.fees15body details select,.fees15body details input{max-width:100%;margin:5px 3px}.fees15body details select[multiple]{width:100%}.fees15body details summary{min-height:28px}

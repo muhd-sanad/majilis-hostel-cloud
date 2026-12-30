@@ -1,0 +1,36 @@
+begin;
+insert into auth.users(id) select test_uuid(n) from (values(101),(6),(7),(151)) t(n) on conflict do nothing;
+insert into registration_requests values(test_uuid(7),'parent','approved',false);
+do $$
+declare f uuid; n int;
+begin
+set local role authenticated;perform test_as(1);
+perform test_assert(jsonb_array_length(hc_v7_contact_list())>=302,'contacts');
+perform hc_v7_contact_save(test_uuid(6),'9876543210',null,null);
+perform hc_v7_contact_save(test_uuid(7),'+919876543211',null,null);
+perform hc_v7_contact_save(test_uuid(101),'9876543212',null,null);
+perform test_assert((select count(*)=3 from hc_v7_wa_targets('announcement')),'all verified announcements');
+perform test_assert(hc_v7_bulk_targets('announcement') @> jsonb_build_array(jsonb_build_object('id',test_uuid(7))),'unlinked approved general parent');
+begin perform hc_v7_contact_save(test_uuid(151),'+91 9876543210',null,null);raise exception 'duplicate allowed';exception when raise_exception then if sqlerrm not like 'Number already%' then raise;end if;end;
+reset role;select count(*) into n from hc_notifications where user_id=test_uuid(6) and hc_v7_category='fee';
+set local role authenticated;perform test_as(1);
+f:=hc_v7_fee_create(test_uuid(1101),'December',400,current_date+3);
+perform test_assert((select count(*)=2 from hc_v7_wa_targets('pending') where recipient in (test_uuid(101),test_uuid(6),test_uuid(7))),'fee private');
+perform hc_v7_fee_extend(f,current_date+8);
+perform hc_v7_fee_pay_once(f,100,test_uuid(8201));
+perform hc_v7_fee_pay_once(f,100,test_uuid(8201));
+perform hc_v7_fee_pay_once(f,300,test_uuid(8202));
+reset role;
+perform test_assert((select count(*)=n+4 from hc_notifications where user_id=test_uuid(6) and hc_v7_category='fee'),'four fee messages');
+perform test_assert(not exists(select from hc_notifications where user_id=test_uuid(7) and hc_v7_category='fee'),'unlinked private');
+update profiles set phone='123' where id=test_uuid(101);
+set local role authenticated;perform test_as(1);
+perform test_assert(not exists(select from hc_v7_wa_targets('announcement',test_uuid(101))),'changed profile');
+perform hc_v7_contact_save(test_uuid(6),null,'+919876543210',null);
+perform test_assert(not exists(select from hc_v7_wa_targets('announcement',test_uuid(6))),'revoked');
+perform test_as(6);
+perform test_assert(hc_v7_contact_list()='[]'::jsonb,'non-admin denied');
+begin perform hc_v7_contact_save(test_uuid(6),'9876543210',null,null);raise exception 'not denied';exception when raise_exception then if sqlerrm<>'Master access required' then raise;end if;end;
+reset role;
+end $$;
+rollback;

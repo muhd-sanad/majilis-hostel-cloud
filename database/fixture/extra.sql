@@ -1,0 +1,16 @@
+begin;
+insert into auth.users(id) values(test_uuid(101)) on conflict do nothing;
+update profiles set phone='+919999999999' where id=test_uuid(101);
+set local role authenticated;
+select test_as(1);
+select hc_v7_fee_create(test_uuid(1101),'Reminder test',100,current_date-2);
+select test_assert(not exists(select from hc_v7_reminder_targets()),'unverified');
+reset role;
+insert into hc_v7_verified_contacts(user_id,phone) values(test_uuid(101),'+919999999999');
+set local role authenticated;
+select test_as(1);
+select test_assert(exists(select from hc_v7_reminder_targets() where label='Reminder test'),'verified');
+select test_as(5);
+select test_assert(not exists(select from hc_v7_reminder_targets()),'worker denied');
+reset role;
+rollback;

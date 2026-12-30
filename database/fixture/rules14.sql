@@ -1,0 +1,31 @@
+begin;
+alter table auth.users add column if not exists email_confirmed_at timestamptz;
+insert into auth.users(id,email,email_confirmed_at) select test_uuid(i),'account'||i||'@example.invalid',now() from (values(1),(101),(6),(7)) t(i) on conflict(id) do update set email=excluded.email,email_confirmed_at=now();
+do $$
+declare c jsonb; f uuid;d date:=(now() at time zone 'Asia/Kolkata')::date; batch jsonb;
+begin
+set local role authenticated;perform test_as(6);
+begin perform hc14_settings();raise exception 'bad';exception when others then if sqlerrm<>'Active Master required' then raise;end if;end;
+perform test_as(1);c:=hc14_settings();
+perform hc14_settings(jsonb_set(c->'settings','{rules,before3,push}','false')||'{"enabled":true,"time":"00:00","email":true}',1);
+f:=hc_v7_fee_create(test_uuid(1101),'RC14',600,d+3);
+reset role;
+perform hc_v7_overdue_check();perform hc_v7_overdue_check();
+perform test_assert((select count(*)=2 from hc_notifications where hc14_fee=f and hc14_code='before3'),'once each');
+perform test_assert(not exists(select from hc_notifications n join hc53_push_queue q on q.notification_id=n.id where hc14_fee=f and hc14_code='before3'),'push off');
+perform test_assert((select count(*)=4 from hc14.mail where fee=f),'new and scheduled');
+update guardian_links set verified=false where guardian_user_id=test_uuid(6);
+batch:=hc14_claim();
+perform test_assert(not exists(select from jsonb_array_elements(batch) x where x->>'email'='account6@example.invalid'),'unlink');
+perform test_assert(exists(select from jsonb_array_elements(batch) x where x->>'email'='account101@example.invalid'),'student email');
+perform hc14_finish((batch->0->>'id')::uuid,201);
+perform test_assert(exists(select from hc14.mail where state='accepted'),'accepted');
+set local role authenticated;perform test_as(1);
+perform hc_v7_fee_extend(f,d+7);
+perform hc_v7_fee_pay_once(f,300,test_uuid(70123));
+perform hc_v7_fee_pay_once(f,300,test_uuid(70124));
+reset role;perform hc_v7_overdue_check();
+perform test_assert((select count(*)=2 from hc_notifications where hc14_fee=f and hc14_code in ('partial','paid')),'partial and paid');
+perform test_assert(not exists(select from hc_notifications where hc14_fee=f and hc14_code='before7'),'paid excluded');
+end $$;
+rollback;

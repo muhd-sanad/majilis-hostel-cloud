@@ -1,0 +1,38 @@
+begin;
+alter table auth.users add column if not exists email_confirmed_at timestamptz;
+insert into auth.users(id,email,email_confirmed_at) select test_uuid(i),'test'||i||'@example.invalid',now() from (values(101),(6))t(i) on conflict(id) do update set email=excluded.email,email_confirmed_at=now();
+do $$
+declare c jsonb; k text;f uuid;d date:=(now() at time zone 'Asia/Kolkata')::date;q jsonb;
+begin
+set local role authenticated;perform test_as(101);perform hc15_phone('9876543210',true);
+perform test_as(6);perform hc15_phone('9876543211',true);
+begin perform hc15_verify();raise exception 'unexpected';exception when others then if sqlerrm<>'Master only' then raise;end if;end;
+perform test_as(1);
+perform test_assert(exists(select from jsonb_array_elements(hc15_staff()) t where t->>'id'=test_uuid(2)::text),'staff list');perform test_assert(not exists(select from jsonb_array_elements(hc15_staff(test_uuid(2))) t where t->>'id'=test_uuid(2)::text),'remove staff');perform hc15_verify(test_uuid(101),'+919876543210');
+perform hc15_verify(test_uuid(6),'+919876543211');
+c:=hc14_settings()->'settings';
+for k in select jsonb_object_keys(c->'rules') loop c:=jsonb_set(c,array['rules',k,'wa'],'true');end loop;
+c:=jsonb_set(c,'{rules,family,email}','true');
+perform hc14_settings(c||'{"whatsapp":true,"email":true,"enabled":true,"time":"00:00"}',(hc14_settings()->>'revision')::bigint);
+f:=hc_v7_fee_create(test_uuid(1101),'Mess fee · Dec 2026',200,d-1);
+q:=hc23_send(test_uuid(99001),'overdue',array[test_uuid(101),test_uuid(6)],'','');
+perform test_assert((q->>'inboxes')::int>=2,'both');
+perform test_assert(q=hc23_send(test_uuid(99001),'overdue',array[test_uuid(101),test_uuid(6)],'',''),'replay');
+reset role;
+perform test_assert((select count(*)=2 from hc14.wa where fee=f and code='late' and src=test_uuid(101)),'two wa');
+perform test_assert((select count(*)=2 from hc14.mail where fee=f and code='late' and src=test_uuid(101)),'two email');
+q:=hc15_claim();
+perform test_assert(q::text like '%mess fee%','mess redirect');
+q:=hc14_claim();perform test_assert(q::text like '%Mess fee update%','mail copy');
+set local role authenticated;perform test_as(1);
+perform hc23_plan(array[test_uuid(1101)],'Room',50000,'2028-01-31','2028-01-01',10);
+reset role;perform test_assert((select count(*)=2 from hc14.wa w join hc_v7_fees ff on ff.id=w.fee where ff.label like 'Yearly%'),'one pair only');
+set local role authenticated;perform test_as(1);
+perform test_assert((select count(*)=10 and sum(amount)=50000 and min(amount)=5000 and bool_or(due_date='2028-02-29') from hc_v7_fee_list() where label like 'Yearly%'),'annual');
+perform hc23_plan(array[test_uuid(1101)],'Monthly hostel fee · Dec 2029',10,'2029-12-12','2029-12-01',1);
+select id into f from hc_v7_fee_list() where label like '%Dec 2029';
+perform hc23_update(f,200,'2029-12-15',10,'2029-12-12');
+perform hc_v7_fee_pay_once(f,50,gen_random_uuid());
+perform test_assert(jsonb_array_length(hc23_received(d,d,false))>0,'received');
+end $$;
+rollback;

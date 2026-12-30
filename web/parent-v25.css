@@ -1,0 +1,31 @@
+/* Parent overview cards and dedicated attendance navigation. */
+#hc-family-dashboard [hidden]{display:none!important}
+.hc-family-mobile-nav{display:none!important}
+body[data-hc-dashboard-role="parent"] #hc-family-overview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+body[data-hc-dashboard-role="parent"] #hc-family-overview .hc-family-head{margin-bottom:16px}
+body[data-hc-dashboard-role="parent"] #hc-family-overview .hc-family-head h2{margin:5px 0 0;letter-spacing:-.025em}
+body[data-hc-dashboard-role="parent"] #hc-family-profiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:20px;align-items:start}
+#hc-family-dashboard .hc-parent-info-card,#hc-family-dashboard .hc-parent-student-card{min-width:0;background:#fff;border:1px solid #dfe7f1;border-radius:15px;padding:22px;box-shadow:0 3px 14px #213c6507}
+.hc-parent-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #e8eef5}
+.hc-parent-card-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:11px;background:#edf4ff;color:#245eb0;flex:none}
+.hc-parent-card-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hc-parent-card-heading h3{font-size:18px;letter-spacing:-.025em;color:#193451;margin:0 0 3px}
+.hc-parent-card-heading p{color:#64748b;font-size:12px;margin:0}
+#hc-family-dashboard .hc-parent-student-card .hc-family-person{border:0;background:transparent;margin:0;padding:0;border-radius:0}
+#hc-family-dashboard .hc-parent-student-card .hc-family-person + .hc-family-person{border-top:1px solid #dfe7f1;margin-top:20px;padding-top:20px}
+#hc-family-dashboard .hc-parent-student-card .hc-family-person h3{font-size:12px;font-weight:650;color:#52677f;margin:0 0 8px}
+#hc-family-dashboard .hc-parent-info-card .hc-family-field,#hc-family-dashboard .hc-parent-student-card .hc-family-field{padding:12px 0;gap:12px;line-height:1.45;border-color:#e8eef5}
+#hc-family-dashboard .hc-parent-info-card .hc-family-field:last-child,#hc-family-dashboard .hc-parent-student-card .hc-family-field:last-child{border-bottom:0;padding-bottom:0}
+#hc-family-dashboard .hc-parent-info-card .hc-family-field strong,#hc-family-dashboard .hc-parent-student-card .hc-family-field strong{min-width:0;max-width:68%;font-weight:650}
+.hc-parent-attendance-tools{display:flex;justify-content:flex-end;margin:0 0 14px}
+#hc-parent-attendance-message{color:#52677f;font-size:13px;margin:0 0 14px;overflow-wrap:anywhere}
+body:not([data-hc-dashboard-role="parent"]) #hc-parent-attendance-message{display:none!important}
+@media(max-width:1150px){body[data-hc-dashboard-role="parent"] #hc-family-profiles{grid-template-columns:1fr}}
+@media(max-width:899px){body[data-hc-dashboard-role="parent"] .hc-family-mobile-nav:not([hidden]){display:flex!important;gap:6px;padding:5px;background:#e9eff7;border:1px solid #dfe7f1;border-radius:11px}.hc-family-mobile-nav button{flex:1;min-width:0;background:transparent;color:#425b77;border-radius:7px;font-size:13px;padding:10px 8px;box-shadow:none}.hc-family-mobile-nav button[aria-current="page"]{background:#fff;color:#1755ab;box-shadow:0 1px 4px #213c6515}}
+@media(max-width:520px){#hc-family-dashboard .hc-parent-info-card,#hc-family-dashboard .hc-parent-student-card{padding:16px}.hc-parent-card-heading h3{font-size:16px}}
+/* Override the desktop panel skin so the overview is truly two separate cards. */
+body[data-hc-dashboard-role="parent"]:has(#dashboard.active) #dashboard #hc-family-overview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important}
+
+/* V2.6: equal overview cards with attendance below. */
+@media(min-width:1151px){body[data-hc-dashboard-role="parent"] #hc-family-profiles{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+body[data-hc-dashboard-role="parent"] #hc-family-dashboard[data-family-view="overview"] #hc-family-attendance-panel{margin-top:20px}

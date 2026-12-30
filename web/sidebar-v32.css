@@ -1,0 +1,12 @@
+#hc-side-menu{display:none}
+#hc-desktop-sidebar .hc-side-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 18px;border-bottom:1px solid #e4ebf4;margin-bottom:8px;color:#173354}
+.hc-side-logo{display:grid;place-items:center;background:#1757c2;color:white;width:38px;height:38px;flex:none;border-radius:10px;font-size:22px;font-weight:800}
+.hc-side-brand strong{display:block;font-size:11px;line-height:1.4;letter-spacing:.15px}.hc-side-brand small{display:block;font-size:10px;color:#64748b;margin-top:4px}
+#hc-desktop-sidebar .hc-side-link{gap:10px;min-height:44px;transition:background .15s,color .15s;text-align:left;justify-content:flex-start}
+#hc-desktop-sidebar .hc-side-link svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hc-desktop-sidebar .hc-side-support{margin-top:auto;padding-top:12px;border-top:1px solid #e4ebf4}
+#hc-desktop-sidebar .hc-side-signout{color:#a33b48}
+#hc-desktop-sidebar .hc-side-signout:hover{background:#fff0f2;color:#a32639}
+@media(min-width:900px){#hc-desktop-sidebar{padding:16px 12px;gap:4px}#hc-desktop-sidebar .hc-side-title{padding:8px 12px;color:#64748b;font-size:10px;letter-spacing:1.2px}#hc-desktop-sidebar .hc-side-link.is-active{background:#e8f1ff;color:#1755ab;box-shadow:inset 3px 0 #2869c4}}
+@media(max-width:899px){#dashboard.active #hc-side-menu{display:inline-flex;margin:0 0 12px;align-items:center}#hc-desktop-sidebar.hc-menu-open{display:flex!important;position:fixed;inset:0 auto 0 0;width:min(290px,85vw);z-index:1000;overflow:auto;flex-direction:column;gap:5px;padding:18px 12px;background:white;box-shadow:0 0 0 100vmax #172e4d55}#hc-desktop-sidebar .hc-side-link{display:flex;width:100%;background:transparent;color:#315478;border:0;box-shadow:none;padding:12px;border-radius:8px;font-size:13px}#hc-desktop-sidebar .hc-side-link.is-active{background:#e8f1ff;color:#1755ab}#hc-desktop-sidebar .hc-side-title{font-size:10px;color:#64748b;padding:8px 12px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#hc-desktop-sidebar .hc-side-link{transition:none}}

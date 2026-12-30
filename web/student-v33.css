@@ -1,0 +1,27 @@
+body[data-hc-dashboard-role="student"] #hc-family-overview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+body[data-hc-dashboard-role="student"] #hc-family-overview .hc-family-head{margin-bottom:16px}
+body[data-hc-dashboard-role="student"] #hc-family-overview .hc-family-head h2{margin:5px 0 0;letter-spacing:-.025em}
+body[data-hc-dashboard-role="student"] #hc-family-profiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:20px;align-items:start}
+@media(max-width:1150px){body[data-hc-dashboard-role="student"] #hc-family-profiles{grid-template-columns:1fr}}
+body[data-hc-dashboard-role="student"]:has(#dashboard.active) #dashboard #hc-family-overview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important}
+@media(min-width:1151px){body[data-hc-dashboard-role="student"] #hc-family-profiles{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+body[data-hc-dashboard-role="student"] #hc-family-dashboard{--p-blue:#1456bc;--p-ink:#132b4b;--p-line:#cbdcf5;--p-head:#edf4ff}
+body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-info-card,body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-student-card{padding:0;overflow:hidden;border-color:var(--p-line);border-radius:15px;box-shadow:0 4px 16px #123c7008}
+body[data-hc-dashboard-role="student"] .hc-parent-card-heading{background:linear-gradient(110deg,#f4f8ff,#e8f0fc);padding:18px 22px;margin:0 0 8px;border-color:var(--p-line)}
+body[data-hc-dashboard-role="student"] .hc-parent-card-icon{width:54px;height:54px;background:#dbe9ff;color:var(--p-blue);border-radius:14px}
+body[data-hc-dashboard-role="student"] .hc-parent-card-icon svg{width:28px;height:28px}
+body[data-hc-dashboard-role="student"] .hc-parent-card-heading h3{font-size:21px;color:var(--p-ink)}
+body[data-hc-dashboard-role="student"] .hc-parent-card-heading p{font-size:13px}
+body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-info-card>.hc-family-field{margin-inline:22px}
+body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-student-card>.hc-family-person{margin-inline:22px}
+body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-info-card,body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-student-card{padding-bottom:20px}
+body[data-hc-dashboard-role="student"] .hc-family-field>span{display:flex;align-items:center;gap:10px;color:#405675;font-size:14px;min-width:0}
+body[data-hc-dashboard-role="student"] .hc-family-field>span svg{width:18px;height:18px;flex:none;stroke:#27558f;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body[data-hc-dashboard-role="student"] .hc-family-field strong{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:560px){body[data-hc-dashboard-role="student"] #hc-family-attendance{padding:14px}body[data-hc-dashboard-role="student"] .hc-attendance-header{padding:16px}body[data-hc-dashboard-role="student"] .hc-attendance-stat{padding:9px;align-items:flex-start}body[data-hc-dashboard-role="student"] .hc-attendance-stat .hc-stat-icon{align-self:flex-start}body[data-hc-dashboard-role="student"] .hc-attendance-stat strong{font-size:24px}body[data-hc-dashboard-role="student"] .hc-parent-card-heading{padding:15px}body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-info-card>.hc-family-field,body[data-hc-dashboard-role="student"] #hc-family-dashboard .hc-parent-student-card>.hc-family-person{margin-inline:15px}}
+body[data-hc-dashboard-role="student"] .hc-student-guardian{margin:18px 22px 0;padding-top:16px;border-top:1px solid #dfe7f1}
+body[data-hc-dashboard-role="student"] .hc-student-guardian h3{font-size:15px;margin:0 0 6px;color:#193451}
+body[data-hc-dashboard-role="student"] .hc-student-guardian .hint{margin:8px 0 0;line-height:1.5}
+body[data-hc-dashboard-role="student"] .hc-student-hostel-card>.hint{padding:0 22px}
+body[data-hc-dashboard-role="student"] #hc-family-attendance-panel{margin-top:20px}
+@media(max-width:560px){body[data-hc-dashboard-role="student"] .hc-student-guardian{margin-inline:15px}}

@@ -1,0 +1,977 @@
+/* Hostel Cloud | RC16 */
+:root {
+  --ink16: #132f51;
+  --muted16: #506984;
+  --line16: #dce6f1;
+  --blue16: #1559bc;
+  --mint16: #087768;
+  --bg16: #f3f7fc;
+}
+[data-icon16]::before {
+  content: "";
+  display: inline-block;
+  width: 1.23em;
+  height: 1.23em;
+  flex: none;
+  vertical-align: -0.23em;
+  background: currentColor;
+  mask: var(--icon16) center/contain no-repeat;
+  -webkit-mask: var(--icon16) center/contain no-repeat;
+  margin-inline-end: 0.48em;
+}
+body button.only16.only16:not([hidden]),
+body #dashboard button.only16.only16:not([hidden]) {
+  font-size: 0 !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  flex: 0 0 44px !important;
+  padding: 0 !important;
+  color: #22538a !important;
+  background: #edf4fc !important;
+  border: 1px solid #dbe7f6 !important;
+  box-shadow: none !important;
+  border-radius: 13px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  line-height: 0 !important;
+}
+body button.only16::before {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+body button.only16[data-icon16="trash"]:not([hidden]),
+body .hc47-center button[data-icon16="trash"] {
+  color: #b33243 !important;
+  background: #fff1f1 !important;
+  border-color: #ffe2e4 !important;
+}
+body button[data-icon16]:hover {
+  filter: brightness(0.95);
+}
+body button[data-icon16]:focus-visible,
+.page16 input:focus-visible {
+  outline: 3px solid #469cff !important;
+  outline-offset: 2px;
+}
+body
+  dialog:is(
+    .simple15,
+    .hc-whatsapp,
+    .hc47-center,
+    .fees15,
+    .hc-v7-meal-workspace
+  ) {
+  box-sizing: border-box !important;
+  font:
+    15px/1.48 system-ui,
+    sans-serif !important;
+  color: var(--ink16) !important;
+  background: var(--bg16) !important;
+  overscroll-behavior: contain;
+}
+body
+  dialog:is(
+    .simple15,
+    .hc-whatsapp,
+    .hc47-center,
+    .fees15,
+    .hc-v7-meal-workspace
+  )::backdrop {
+  background: #10274491;
+  backdrop-filter: blur(5px);
+}
+body
+  dialog:is(
+    .simple15,
+    .hc-whatsapp,
+    .hc47-center,
+    .fees15,
+    .hc-v7-meal-workspace
+  )
+  :is(button, input, textarea, select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: inherit;
+}
+body dialog.simple15[open] {
+  display: grid !important;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  padding: 0 !important;
+  max-height: calc(100dvh - 24px) !important;
+  height: min(810px, 92dvh) !important;
+  width: min(780px, 96vw) !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+}
+.simple15 header {
+  grid-row: 1;
+}
+.simple15 main {
+  grid-row: 3;
+}
+.simple15 footer {
+  grid-row: 4;
+}
+body dialog.simple15 :is(header, footer),
+body .top16,
+body .hc47-center > header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  flex-wrap: nowrap !important;
+  box-sizing: border-box;
+  color: var(--ink16);
+  background: white !important;
+  position: static !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--line16);
+  padding: 14px 18px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+body .top16 h2,
+body .simple15 header h2,
+body .hc47-center > header > :first-child {
+  flex: 1;
+  min-width: 0;
+  font: 750 clamp(18px, 2vw, 23px)/1.22 system-ui !important;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: var(--ink16);
+}
+.top16 button[data-icon16="close"] {
+  order: 5;
+}
+body .top16 button {
+  margin: 0 !important;
+}
+body dialog.simple15 main {
+  position: static !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: auto !important;
+  padding: 16px !important;
+  margin: 0 !important;
+  overscroll-behavior: contain;
+}
+body dialog.simple15 footer {
+  border-top: 1px solid var(--line16);
+  border-bottom: 0;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom)) !important;
+}
+body dialog.simple15 footer span {
+  flex: 1 1 0;
+  overflow: auto;
+  max-height: 62px;
+  font-size: 13px;
+  color: #245068;
+  overflow-wrap: anywhere;
+}
+body dialog.simple15 footer span:empty {
+  display: none;
+}
+body dialog.simple15 footer button,
+body .hc-whatsapp .bulk-send,
+body .fees15 button[data-icon16="card"],
+body .meals15 button[data-icon16="save"] {
+  background: linear-gradient(120deg, #1357bb, #096ed5) !important;
+  color: white !important;
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  border: none !important;
+  padding: 10px 14px !important;
+}
+body dialog.simple15 footer button {
+  flex: 1 0 auto;
+  margin: 0 !important;
+}
+.tabs16 {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  background: white;
+  padding: 5px 12px 12px;
+}
+body .tabs16 button {
+  background: white;
+  color: var(--muted16);
+  padding: 6px 0;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: 0;
+}
+body .tabs16 [aria-pressed="true"] {
+  background: #e5efff;
+  color: #124fa5;
+  box-shadow: inset 0 -3px #1760ce;
+}
+body .page16[hidden] {
+  display: none !important;
+}
+.page16 > h3:first-child {
+  margin-top: 0;
+}
+body .page16 .hc14-grid label {
+  min-height: 58px;
+  gap: 6px;
+  padding: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+body .page16 .hc14-grid label input {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+body .page16 .hc14-grid input[type="checkbox"] {
+  appearance: none;
+  background: #abbacb;
+  border-radius: 20px;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border: none;
+  cursor: pointer;
+}
+.page16 .hc14-grid input[type="checkbox"]:before {
+  content: "";
+  display: block;
+  border-radius: 100%;
+  width: 20px;
+  height: 20px;
+  background: white;
+  box-shadow: 0 1px 3px #10345f42;
+}
+body .page16 .hc14-grid input[type="checkbox"]:checked {
+  background: var(--mint16);
+}
+.page16 .hc14-grid input[type="checkbox"]:checked:before {
+  transform: translateX(18px);
+}
+body .page16 .days16 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+body .page16 .days16 label {
+  flex-direction: column;
+  font-size: 12px;
+  align-items: center;
+}
+body .page16 .days16 input[type="number"] {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  color: #134da3;
+  padding: 9px 1px;
+}
+body .channels15 .line15 {
+  border: 1px solid var(--line16);
+  border-radius: 14px;
+  margin: 0 0 8px;
+  padding: 10px;
+}
+body .line15 label {
+  cursor: pointer;
+  font-weight: 500;
+  color: #415c78;
+}
+body .line15 label:has(:checked) {
+  color: var(--mint16);
+  font-weight: 700;
+}
+body .line15 input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--mint16);
+}
+body .line15 label:has(:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+body #hc-v7-attendance-workspace:not([hidden]) {
+  position: relative;
+  padding: 22px !important;
+  border: 1px solid #d6e5f6 !important;
+  border-radius: 21px !important;
+  background: linear-gradient(130deg, #fff 35%, #ecf5ff) !important;
+  box-shadow: 0 6px 20px #0f407009 !important;
+}
+body #hc-v7-attendance-workspace h3 {
+  margin: 0 45px 6px 0 !important;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--ink16);
+}
+#hc-v7-attendance-workspace > p {
+  color: var(--muted16);
+  font-size: 14px;
+  margin: 4px 0 16px;
+}
+body #hc-v7-attendance-workspace .take15 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+body #hc-v7-attendance-workspace .take15 button {
+  padding: 12px 8px;
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+  white-space: normal;
+  background: white;
+  color: #174671;
+  border: 1px solid #d2e2f4;
+  border-radius: 15px;
+}
+body #hc-v7-attendance-workspace .take15 .access16 {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+body #hc-v7-attendance-workspace .take15 [data-icon16="scan"],
+body #hc-v7-attendance-workspace .take15 [data-icon16="manual"] {
+  background: linear-gradient(120deg, #174eae, #1475dc) !important;
+  color: white !important;
+  border: none;
+  min-height: 80px;
+  font-weight: 700;
+}
+body #hc-v7-attendance-workspace .take15 [data-icon16="manual"] {
+  background: linear-gradient(120deg, #076960, #0a9184) !important;
+}
+.take15 :is([data-icon16="scan"], [data-icon16="manual"])::before {
+  display: block;
+  margin: 0 auto 6px;
+  width: 28px;
+  height: 28px;
+}
+body .hc47-center .hc52-list > div {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+}
+body .hc47-center .hc52-item {
+  margin: 0 !important;
+  min-width: 0;
+  line-height: 1.5;
+  font-size: 14px;
+  padding: 13px !important;
+  border-radius: 14px;
+}
+body .hc47-center .hc52-unread {
+  background: #e9f8f3 !important;
+  border-left: 4px solid var(--mint16) !important;
+}
+body .hc47-center .inboxTools16 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+body .hc47-center .inboxTools16 button {
+  font-size: 13px !important;
+  min-height: 50px;
+  width: 100%;
+  margin: 0 !important;
+  white-space: normal;
+  line-height: 1.3;
+  padding: 9px 4px !important;
+  border-radius: 12px;
+}
+.inboxTools16 button::before {
+  display: block;
+  margin: 0 auto 6px;
+  width: 20px;
+  height: 20px;
+}
+body dialog.hc-sheet:is(.fees15, .hc-v7-meal-workspace, .hc-whatsapp) {
+  padding: 0 0 max(16px, env(safe-area-inset-bottom)) !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+}
+body dialog.hc-sheet .top16 {
+  position: sticky !important;
+  top: 0;
+  z-index: 5;
+}
+body dialog.hc-sheet:is(.fees15, .hc-v7-meal-workspace) .top16 {
+  padding-inline: max(14px, calc((100% - 940px) / 2)) !important;
+}
+body :is(.fees15body, .meals15),
+body dialog:is(.fees15, .hc-v7-meal-workspace) > p {
+  width: min(calc(100% - 28px), 940px);
+  margin: 16px auto;
+  overflow-wrap: anywhere;
+}
+body :is(.fees15body, .meals15) .hc13-box,
+body .step16,
+body .send16 {
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line16);
+  margin: 12px 0;
+}
+body :is(.fees15body, .meals15) .hc13-box summary {
+  font-size: 15px;
+}
+.totals16 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.totals16 > div {
+  background: white;
+  color: #126658;
+  border: 1px solid #dce8ee;
+  border-radius: 15px;
+  padding: 16px;
+}
+.totals16 > div:first-child {
+  background: linear-gradient(120deg, #113467, #155cb7);
+  color: white;
+  border: 0;
+}
+.totals16 > div:last-child {
+  color: var(--ink16);
+}
+.totals16 strong {
+  display: block;
+  font-size: clamp(16px, 2.3vw, 24px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+.totals16 small {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+}
+.feeTop16,
+.ledger16 > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.badge16 {
+  background: #fff4d9;
+  color: #885000;
+  border-radius: 20px;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+}
+.badge16[data-status="paid"] {
+  background: #dff7ef;
+  color: #056854;
+}
+.badge16[data-status="overdue"] {
+  background: #ffebec;
+  color: #a32036;
+}
+.fees15body progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 0;
+  background: #e7eef6;
+  accent-color: var(--mint16);
+}
+.fees15body progress::-webkit-progress-bar {
+  background: #e7eef6;
+}
+.fees15body progress::-webkit-progress-value {
+  background: var(--mint16);
+}
+.fees15body [data-fee] > p {
+  margin: 8px 0;
+  color: #435b75;
+  font-size: 14px;
+}
+.fees15body [data-fee] > strong {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.ledger16 {
+  margin-top: 12px;
+  background: #f2f8fc;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+}
+.ledger16 > div {
+  border-top: 1px solid #dae6f2;
+  padding: 12px 0 5px;
+  margin-top: 8px;
+}
+.ledger16 b {
+  color: var(--mint16);
+}
+.fixed16 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.fixed16 strong {
+  font-size: 14px;
+  display: block;
+  text-align: center;
+  border-radius: 14px;
+  color: #80500b;
+  background: #fff5de;
+  padding: 14px 4px;
+}
+.fixed16 strong:nth-child(2) {
+  background: #e0f7ee;
+  color: #046355;
+}
+.fixed16 strong:nth-child(3) {
+  background: #ffecdf;
+  color: #9c470f;
+}
+.fixed16 strong:last-child {
+  background: #eeedff;
+  color: #454396;
+}
+.fixed16 strong:before {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 6px;
+}
+body .meals15 input[type="datetime-local"] {
+  width: 100% !important;
+  min-width: 0;
+  display: block;
+  margin: 6px 0 12px;
+}
+body .meals15 button[data-icon16="save"] {
+  width: 100%;
+}
+body dialog.hc-whatsapp {
+  border: 0;
+  border-radius: 20px;
+  width: min(860px, 96vw) !important;
+  max-width: 96vw !important;
+  height: auto !important;
+  max-height: 92dvh !important;
+  margin: auto !important;
+}
+body dialog.hc-whatsapp > :not(.top16):not(button) {
+  margin: 12px 14px;
+  width: auto !important;
+}
+body dialog.hc-whatsapp > button {
+  margin: 12px 14px 0;
+}
+body .hc-whatsapp .step16 h3 {
+  font: 700 16px system-ui;
+  letter-spacing: -0.015em;
+  color: #114980;
+  margin: 0 0 12px;
+}
+body .hc-whatsapp .step16 p,
+body .hc-whatsapp > p {
+  font-size: 14px;
+  color: #435b75;
+  margin: 9px 0;
+}
+body .hc-whatsapp .step16 > select {
+  width: calc(50% - 6px);
+  margin: 0 6px 0 0;
+}
+body .hc-whatsapp .step16 > input[type="search"] {
+  width: 100%;
+  display: block;
+  margin: 0 0 10px;
+}
+body .hc-whatsapp .step16 button {
+  margin: 4px 5px 4px 0;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 11px;
+}
+body .hc-whatsapp .step16 textarea {
+  min-height: 100px;
+  background: #f8fbff;
+  border-radius: 12px;
+}
+body .hc-whatsapp .wa-list {
+  max-height: 38dvh;
+  overflow: auto;
+}
+body .hc-whatsapp .send16 {
+  background: #edfaf6;
+  border-color: #cbe9df;
+}
+body .hc-whatsapp .send16 .bulk-send {
+  width: 100%;
+  margin: 9px 0 0;
+}
+body dialog.hc-whatsapp .hc-smart-share {
+  padding: 14px;
+  border-radius: 16px;
+}
+@media (max-width: 680px) {
+  body dialog.simple15[open],
+  body dialog.hc-sheet.hc-whatsapp[open],
+  body dialog.hc47-center[open] {
+    inset: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+  body dialog.simple15 header,
+  body dialog.simple15 main,
+  body .top16,
+  body .hc47-center > header {
+    padding: 10px 12px !important;
+  }
+  body dialog.simple15 footer {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 4px;
+  }
+  body dialog.simple15 footer button {
+    width: 100%;
+  }
+  body dialog.simple15 footer span {
+    flex: auto;
+    text-align: center;
+  }
+  .tabs16 {
+    padding: 0 6px 8px;
+    gap: 2px;
+  }
+  body .tabs16 button {
+    font-size: 12px;
+  }
+  .tabs16 button:before {
+    display: block;
+    margin: 0 auto 3px;
+    width: 19px;
+    height: 19px;
+  }
+  body .simple15 .line15 {
+    padding: 8px 3px;
+  }
+  body .simple15 .line15 label {
+    font-size: clamp(10px, 2.85vw, 12px);
+    letter-spacing: -0.03em;
+  }
+  body #hc-v7-attendance-workspace:not([hidden]) {
+    padding: 14px !important;
+  }
+  body .totals16,
+  .fixed16 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .totals16 > div {
+    padding: 12px;
+  }
+  .totals16 > div:first-child {
+    grid-column: 1/-1;
+  }
+  .totals16 > div:first-child strong {
+    font-size: 24px;
+  }
+  body .hc-whatsapp .step16 > select {
+    width: 100%;
+    margin: 0 0 8px;
+  }
+  body .step16 {
+    padding: 12px;
+  }
+  body .hc-whatsapp .step16 button {
+    font-size: 13px;
+  }
+  body .hc47-center {
+    padding: 9px !important;
+  }
+  body .hc47-center .hc47-card {
+    padding: 12px !important;
+  }
+}
+
+body dialog.simple15 .page16 .hc14-grid input[type="checkbox"] {
+  height: 26px !important;
+  min-height: 26px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  border-radius: 50px !important;
+  align-self: center;
+  padding: 3px !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+body .hc-whatsapp .step16 h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 750;
+  color: #183954;
+}
+body .hc-whatsapp .step16 h3:before {
+  content: "1";
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #e2efff;
+  color: #1551a6;
+  font-size: 13px;
+  width: 29px;
+  height: 29px;
+}
+body .hc-whatsapp .step16 + .step16 h3:before {
+  content: "2";
+  background: #d9f6ed;
+  color: #04685b;
+}
+body dialog.hc-whatsapp .step16 input:not([type="checkbox"]),
+body dialog.hc-whatsapp .step16 textarea,
+body dialog.hc-whatsapp .step16 select {
+  font-size: 16px;
+  min-width: 0;
+}
+body dialog.hc-whatsapp .step16 .wa-list label:has(:checked) {
+  background: #f0faf7;
+  border-radius: 10px;
+}
+body dialog.hc-whatsapp .step16 .wa-list label {
+  padding: 10px 7px;
+  gap: 10px;
+  margin: 3px 0;
+}
+body .step16 .wa-list small {
+  display: block;
+  color: #49617a;
+  margin-top: 4px;
+}
+body .hc47-center > header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 4;
+  border-radius: 14px;
+}
+body .hc47-center .hc47-layout {
+  gap: 14px;
+  margin: 8px auto;
+}
+body .hc47-center .hc47-card {
+  border-radius: 16px;
+  border: 1px solid var(--line16);
+  box-shadow: none;
+}
+body .hc47-center .inboxTools16 button {
+  border: 0 !important;
+  background: #e9f2ff !important;
+  color: #174e89 !important;
+}
+body .hc47-center .inboxTools16 button[data-icon16="trash"] {
+  color: #a52c3c !important;
+  background: #fff1f1 !important;
+}
+body .hc47-center [role="status"]:empty {
+  display: none;
+}
+body .hc47-center .hc52-list {
+  gap: 0;
+}
+body .hc47-center .hc52-list > div {
+  grid-template-columns: minmax(0, 1fr) 44px !important;
+  gap: 6px;
+  min-width: 0;
+}
+body .hc47-center .hc52-item {
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+body .hc47-center .hc52-item strong {
+  font-size: 15px;
+}
+body .hc47-center .hc52-item small {
+  font-size: 12px;
+}
+body .hc47-center .hc52-item .hc52-summary {
+  font-size: 14px;
+}
+body .hc-sheet .create16[open] h4 {
+  margin: 16px 0 6px;
+  color: #124985;
+}
+body .hc-sheet .create16 label {
+  display: block;
+  font-weight: 600;
+  padding: 6px 0 0;
+  font-size: 14px;
+}
+body .hc-sheet .create16 input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+}
+body .hc-sheet .create16 button[data-icon16="card"] {
+  width: 100%;
+  margin: 10px 0 0;
+}
+body .hc-sheet .ledger16 {
+  scroll-margin-top: 76px;
+}
+body .meals15 .hc-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+body .meals15 .hc-stats div {
+  padding: 12px 7px;
+  text-align: center;
+}
+body .meals15 .hc-stats small {
+  font-size: 13px;
+  font-weight: 600;
+}
+body .meals15 .hc-stats small[data-icon16]:before {
+  display: block;
+  margin: 4px auto;
+  color: #1558a5;
+  width: 20px;
+  height: 20px;
+}
+body .page16 .hc13-box p {
+  padding: 9px 0;
+  margin: 0 0 6px;
+  border-bottom: 1px solid var(--line16);
+}
+body .simple15 .page16 .hc13-box > strong {
+  display: block;
+  margin-top: 12px;
+}
+body .simple15 .page16 h3 {
+  margin-bottom: 12px;
+}
+body .simple15 .page16[hidden],
+body .simple15 .page16 [hidden],
+body .hc-whatsapp [hidden] {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  body .meals15 .hc-stats small {
+    font-size: 12px;
+  }
+  body .meals15 .hc-stats div {
+    padding: 8px 2px;
+  }
+  body .meals15 .hc-stats strong {
+    font-size: 21px;
+  }
+  body .hc47-center .hc47-layout {
+    display: block;
+  }
+  body .hc47-center .hc47-card {
+    margin: 10px 0;
+  }
+  body .hc47-center > header {
+    top: -9px !important;
+  }
+  body .hc47-center button.only16 {
+    min-height: 44px;
+  }
+  body .hc47-center .hc52-list > div {
+    padding: 7px 0;
+  }
+  body .simple15 input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+  body .top16 h2 {
+    font-size: 17px !important;
+  }
+  body .hc-whatsapp .step16 > select {
+    margin-bottom: 8px;
+  }
+  body .meals15 > button {
+    margin: 4px 0 !important;
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  body .meals15 .hc-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  body .simple15 .page16 .hc14-grid label {
+    font-size: 13px;
+  }
+  body .top16 h2:before {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  body .simple15 .tabs16 button:before {
+    display: none;
+  }
+  body .simple15 .tabs16 {
+    padding: 0 6px 4px;
+  }
+  body dialog.simple15 header,
+  body dialog.simple15 footer {
+    padding: 4px 12px !important;
+  }
+}
+
+.pay16 {
+  padding: 15px;
+  border-radius: 14px;
+  background: #eef6ff;
+  scroll-margin-top: 80px;
+  margin-top: 10px;
+}
+.pay16 small {
+  display: block;
+  margin-bottom: 8px;
+  color: #0c6454;
+}
+body .fees15 .pay16 input[type="number"] {
+  width: 100%;
+  font-size: 18px;
+  margin: 10px 0;
+}
+body .fees15 .pay16 button:first-of-type {
+  color: white !important;
+  background: #087869 !important;
+}
+body .simple15[open] {
+  max-height: 100svh;
+}
+body .hc47-center [hidden] {
+  display: none !important;
+}
+body dialog.hc-sheet.hc-whatsapp[open] {
+  min-height: 0 !important;
+}
+@media (min-width: 681px) {
+  body dialog.hc-sheet.hc-whatsapp[open] {
+    max-height: 92dvh !important;
+    height: auto !important;
+    inset: 0 !important;
+  }
+}

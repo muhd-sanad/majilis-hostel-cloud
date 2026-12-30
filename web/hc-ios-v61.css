@@ -1,0 +1,21 @@
+/* Small, device-specific install and notification controls. */
+.hc61-install,.hc61-push {
+  font-family: inherit; color:#172c48; background:#fff; border:1px solid #cbd8e8;
+  border-radius:18px; box-shadow:0 14px 48px #122d5630;
+}
+.hc61-install { position:fixed; z-index:1800; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom,0px)); width:min(92vw,420px); padding:16px; box-sizing:border-box; }
+.hc61-install[hidden],.hc61-push[hidden] { display:none!important; }
+.hc61-install-header { display:flex; align-items:center; gap:12px; }
+.hc61-install-header img { width:48px; height:48px; border-radius:12px; flex-shrink:0; }
+.hc61-install h2 { color:#16365d; font-size:17px; line-height:1.24; margin:0 0 3px; }
+.hc61-install p,.hc61-push p { color:#465c73; font-size:13px; line-height:1.5; margin:5px 0; }
+.hc61-install button,.hc61-push button { min-height:44px; font:inherit; font-size:13px; font-weight:700; border:0; border-radius:10px; padding:9px 13px; cursor:pointer; }
+.hc61-install button:focus-visible,.hc61-push button:focus-visible { outline:3px solid #8ab5ff; outline-offset:2px; }
+.hc61-primary { background:#1456b8!important; color:white!important; }
+.hc61-close { background:#edf2f8!important; color:#29415b!important; margin-left:auto; flex-shrink:0; }
+.hc61-install ol { margin:14px 0 10px; padding-left:23px; font-size:14px; line-height:1.55; }
+.hc61-install ol li+li { margin-top:5px; }
+.hc61-push { margin:12px auto; max-width:780px; padding:12px 15px; box-shadow:none; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.hc61-push p { flex:1; min-width:150px; }
+.hc61-push strong { display:block; color:#16365d; }
+.hc61-footer-install { text-decoration:underline; color:inherit; background:none; border:0; font:inherit; padding:4px; cursor:pointer; }

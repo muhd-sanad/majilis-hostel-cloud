@@ -1,0 +1,7 @@
+.due23>div,.plan23:not([hidden]){border:1px solid #ccdeed;background:#f3f8ff;padding:16px;border-radius:18px;margin:12px 0;color:#153254;overflow-wrap:anywhere}
+.due23>div{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#fff6f3;border-color:#ffd2c6}
+.due23>div>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffdfd6;color:#ae2f1c;font-size:22px;font-weight:800}
+.due23>div>div{flex:1 1 145px}.due23 small,.plan23 small{display:block;color:#57667b;margin-top:4px}.due23 b{color:#ac291e;font-size:21px}.due23 button{width:auto!important;margin:0!important;background:#992c1c!important;color:white!important}
+body dialog .plan23[hidden],body dialog .fields18 label[hidden]{display:none!important}
+.plan23>div:has(>span),.plan23>div>div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #d6e3f1;padding:9px 0}
+.plan23 b{color:#006854}.plan23 label{display:inline-block!important;max-width:100%;margin:6px}.plan23 input{display:block!important;max-width:100%!important}
